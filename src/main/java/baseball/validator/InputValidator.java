@@ -5,7 +5,16 @@ public class InputValidator {
     private InputValidator() {
     }
 
-    public static int validateNumber(String input) {
+    public static int validateInputNumber(String input) {
+        int number = validateNumber(input);
+        if (number != 1 && number != 2) {
+            throw new IllegalArgumentException("Input must be 1 or 2.");
+        }
+
+        return number;
+    }
+
+    private static int validateNumber(String input) {
         int number;
         try {
             number = Integer.parseInt(input);
@@ -15,7 +24,7 @@ public class InputValidator {
         return number;
     }
 
-    public static void validateInputNumber(String input) {
+    public static void validateInputNumbers(String input) {
         validateRange(input);
         validateNumbers(input);
     }

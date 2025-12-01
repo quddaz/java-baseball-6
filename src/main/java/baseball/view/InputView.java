@@ -9,7 +9,7 @@ public class InputView {
     public List<Integer> inputNumbers() {
 
         String str = Console.readLine();
-        InputValidator.validateInputNumber(str);
+        InputValidator.validateInputNumbers(str);
         return str.chars()
             .mapToObj(c -> c - '0')
             .toList();
@@ -17,6 +17,6 @@ public class InputView {
 
     public int inputRestartOrEnd() {
         String command = Console.readLine();
-        return InputValidator.validateNumber(command);
+        return InputValidator.validateInputNumber(command);
     }
 }
